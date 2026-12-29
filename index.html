@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Madeeha Anwar: writer, co-founder and builder of apps</title>
-<meta name="description" content="Madeeha Anwar from Kolkata. English Honours, MBA in Marketing. Co-founder of Fivian and Flavoura, writer, and builder of web apps with AI tools.">
+<title>Madeeha Anwar: writer, co-founder and builder of websites and tools</title>
+<meta name="description" content="Madeeha Anwar from Kolkata. English Honours, MBA in Marketing. Co-founder of Fivian and Flavoura, writer, and builder of websites and tools with AI.">
 <link rel="canonical" href="https://madeehaanwar.vercel.app/">
 <meta property="og:title" content="Madeeha Anwar">
-<meta property="og:description" content="Writer, co-founder and builder of apps. Kolkata.">
+<meta property="og:description" content="Writer, co-founder and builder of websites and tools. Kolkata.">
 <meta property="og:url" content="https://madeehaanwar.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#CFE4F6">
@@ -19,12 +19,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Madeeha Anwar, writer, co-founder and builder of apps, Kolkata">
+<meta property="og:image:alt" content="Madeeha Anwar, writer, co-founder and builder of websites and tools, Kolkata">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Madeeha Anwar">
-<meta name="twitter:description" content="Writer, co-founder and builder of apps. Kolkata.">
+<meta name="twitter:description" content="Writer, co-founder and builder of websites and tools. Kolkata.">
 <meta name="twitter:image" content="https://madeehaanwar.vercel.app/og-image.png">
-<meta name="twitter:image:alt" content="Madeeha Anwar, writer, co-founder and builder of apps, Kolkata">
+<meta name="twitter:image:alt" content="Madeeha Anwar, writer, co-founder and builder of websites and tools, Kolkata">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -102,19 +102,6 @@ h2.small{font-size:clamp(1.6rem,3.6vw,2.2rem)}
 .job li::marker{color:var(--red)}
 
 /* ---------- quieter boxes: writing, beyond work ---------- */
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.boxes.fit{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.box{border:3px solid var(--ink);border-radius:14px;padding:18px 20px;background:#fff}
-.box h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
-.box p{margin:0}
-.box .when2{display:block;font-weight:700;color:var(--muted);font-size:.92rem;margin-bottom:4px}
-.bar-green{border-left-width:12px;border-left-color:var(--green)}
-.bar-pink{border-left-width:12px;border-left-color:var(--pink)}
-.bar-blue{border-left-width:12px;border-left-color:var(--blue)}
-.bar-red{border-left-width:12px;border-left-color:var(--red)}
-a.boxlink{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-a.boxlink:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
-.boxlink .open{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
 
 /* ---------- education + languages ---------- */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px}
@@ -232,9 +219,6 @@ footer .pen path{stroke:var(--taxi)}
 .pen-h .pen path{stroke-dasharray:1;stroke-dashoffset:1}
 .pen-h.in .pen path{stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.5,0,.2,1) .25s}
 
-/* --- writing blocks pack together --- */
-.boxes.fit.masonry{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:18px;align-items:start}
-.mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
 
 /* --- scroll reveal --- */
 .reveal{transition:opacity .6s ease var(--d,0ms),translate .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
@@ -265,6 +249,40 @@ footer .pen path{stroke:var(--taxi)}
 @media (prefers-reduced-motion:reduce){
   .nav-in,.brand,.menu,.burger span,.sweep,.arr svg,.chip{transition:none!important}
 }
+
+/* --- about: spans the full width --- */
+.about .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.about h2{grid-column:1/-1}
+.about p{max-width:none;font-size:1.2rem}
+@media (max-width:820px){.about .wrap{grid-template-columns:1fr}.about p{font-size:1.15rem}}
+
+/* --- writing: an editorial index --- */
+.wlist{border-bottom:3px solid var(--ink)}
+.wrow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:8px 32px;align-items:start;padding:28px 6px;border-top:3px solid var(--ink);color:inherit;text-decoration:none;transition:background .25s,padding .25s}
+a.wrow:hover,a.wrow:focus-visible{background:var(--powder);padding-left:20px;padding-right:20px}
+.wtag{display:flex;align-items:flex-start;gap:10px;font-weight:700;color:var(--muted);padding-top:.5rem}
+.wtag i{flex:none;width:14px;height:14px;margin-top:.28rem;border-radius:50%;border:3px solid var(--ink);background:var(--dot,#fff)}
+.wtag small{display:block;font-weight:400;font-size:.92rem}
+.wrow h3{font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;margin-bottom:8px}
+.wrow p{margin:0;max-width:64ch}
+.wgo{align-self:center;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+@media (max-width:720px){
+  .wrow{grid-template-columns:1fr;gap:6px;padding:24px 2px}
+  a.wrow:hover,a.wrow:focus-visible{padding-left:10px;padding-right:10px}
+  .wtag{padding-top:0}
+  .wgo{align-self:start;margin-top:8px}
+}
+
+/* --- beyond work: quiet --- */
+.bgrid{display:grid;grid-template-columns:1fr;gap:30px 44px}
+@media (min-width:560px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bitem:last-child{grid-column:1/-1}}
+@media (min-width:900px){.bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.bitem{grid-column:span 2}.bitem:nth-child(n+4){grid-column:span 3}.bitem:last-child{grid-column:span 3}}
+.bitem{padding-top:14px;border-top:1px solid rgba(43,27,23,.28)}
+.bitem h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.bitem h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--pink);vertical-align:.08em}
+.bitem:nth-child(3n+2) h3::before{background:var(--green)}
+.bitem:nth-child(3n) h3::before{background:var(--blue)}
+.bitem p{margin:0;font-size:.98rem;color:var(--muted);max-width:44ch}
 </style>
 <script type="application/ld+json">
 {
@@ -287,7 +305,7 @@ footer .pen path{stroke:var(--taxi)}
       "url": "https://madeehaanwar.vercel.app/",
       "image": "https://madeehaanwar.vercel.app/icon-512.png",
       "jobTitle": "Writer and co-founder",
-      "description": "Writer from Kolkata with an English Honours degree and an MBA in Marketing. Co-founder of Fivian and Flavoura, and builder of web apps with AI tools.",
+      "description": "Writer from Kolkata with an English Honours degree and an MBA in Marketing. Co-founder of Fivian and Flavoura, and builder of websites and tools with AI.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Kolkata",
@@ -351,7 +369,7 @@ footer .pen path{stroke:var(--taxi)}
       <span class="line" data-split>Madeeha</span>
       <span class="line" data-split>Anwar</span>
     </h1>
-    <p class="lead">I run two food brands, keep costing and orders in order, and build apps with AI.</p>
+    <p class="lead">I run two food brands, keep costing and orders in order, and build websites and tools with AI.</p>
     <div class="btns">
       <a class="btn dark" href="#apps">See what I've built<span class="arr down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v15M6 13l6 6 6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></a>
     </div>
@@ -364,7 +382,7 @@ footer .pen path{stroke:var(--taxi)}
   <div class="wrap">
     <h2><span class="pen-wrap">About me<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p>I'm a writer. I've written poetry since I was a teenager, and in 2025 I self-published a collection, Vestiges. I studied English literature and then an MBA in Marketing, and the two shaped how I work: I read closely, I care about getting things right, and I like turning an idea into something people can actually use.</p>
-    <p>With my mother, I run two food brands in Kolkata, Fivian and Flavoura. I handle the costing, the design and the orders. I've also managed a store, designed for clients, taught abacus, and built a handful of apps with AI tools. This page brings all of it together.</p>
+    <p>With my mother, I run two food brands in Kolkata, Fivian and Flavoura. I handle the costing, the design and the orders. I've also managed a store, designed for clients, taught abacus, and built a handful of websites and tools with AI. This page brings all of it together.</p>
   </div>
 </section>
 
@@ -374,14 +392,14 @@ footer .pen path{stroke:var(--taxi)}
     <p class="sub">Eleven live projects, all made with AI tools. Tap one to open it.</p>
     <div class="filters" role="group" aria-label="Filter projects">
       <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-f="brands" aria-pressed="false">Brands</button>
-      <button class="chip" type="button" data-f="apps" aria-pressed="false">Apps</button>
+      <button class="chip" type="button" data-f="websites" aria-pressed="false">Websites</button>
+      <button class="chip" type="button" data-f="education" aria-pressed="false">Education</button>
       <button class="chip" type="button" data-f="games" aria-pressed="false">Games</button>
-      <button class="chip" type="button" data-f="channels" aria-pressed="false">Channels</button>
+      <button class="chip" type="button" data-f="misc" aria-pressed="false">Miscellaneous</button>
     </div>
     <p class="sr" id="count" role="status" aria-live="polite"></p>
     <div class="grid">
-      <a class="card c-pink" href="https://fivian.in" data-cat="brands" target="_blank" rel="noopener">
+      <a class="card c-pink" href="https://fivian.in" data-cat="websites" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🍫</span>
         <h3>Fivian</h3>
         <span class="kind">Brand and ordering site</span>
@@ -389,7 +407,7 @@ footer .pen path{stroke:var(--taxi)}
         <span class="open">Open Fivian<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-red" href="https://myflavoura.in" data-cat="brands" target="_blank" rel="noopener">
+      <a class="card c-red" href="https://myflavoura.in" data-cat="websites" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🌶️</span>
         <h3>Flavoura</h3>
         <span class="kind">Brand and ordering site</span>
@@ -397,7 +415,7 @@ footer .pen path{stroke:var(--taxi)}
         <span class="open">Open Flavoura<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-yellow" href="https://citypros.in" data-cat="apps" target="_blank" rel="noopener">
+      <a class="card c-yellow" href="https://citypros.in" data-cat="websites" target="_blank" rel="noopener">
         <span class="badge">New</span>
         <span class="ico" aria-hidden="true">📍</span>
         <h3>CityPros</h3>
@@ -406,12 +424,45 @@ footer .pen path{stroke:var(--taxi)}
         <span class="open">Open CityPros<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-blue" href="https://bodyatlas3d.vercel.app" data-cat="apps" target="_blank" rel="noopener">
+      <a class="card c-green" href="https://kynmerchandise.vercel.app" data-cat="websites" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🛍️</span>
+        <h3>KYN Merchandise</h3>
+        <span class="kind">Catalogue site</span>
+        <p>The merchandise catalogue for Know Your Neighbour, an initiative of Sabar Institute. Orders come in on WhatsApp.</p>
+        <span class="open">Open the catalogue<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card c-blue" href="https://bodyatlas3d.vercel.app" data-cat="education" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🫀</span>
         <h3>Body Atlas 3D</h3>
         <span class="kind">Interactive anatomy</span>
         <p>Rotate and zoom a 3D human body, tap parts to explore, switch between X-ray, skeleton and skin views, or take a quiz.</p>
         <span class="open">Open Body Atlas<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card c-purple" href="https://blinkle.vercel.app" data-cat="education" target="_blank" rel="noopener">
+        <span class="badge">New</span>
+        <span class="ico" aria-hidden="true">👀</span>
+        <h3>Blinkle</h3>
+        <span class="kind">Facts site and videos</span>
+        <p>Short, surprising facts about space, oceans, animals, history and food, each with a quick video. Tiny facts, big wow.</p>
+        <span class="open">Open Blinkle<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card c-pink" href="https://hibaliummi.vercel.app" data-cat="education" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🎁</span>
+        <h3>Hiba li Ummi</h3>
+        <span class="kind">Arabic learning tool</span>
+        <p>Learn Arabic step by step to understand the Quran and daily prayers. Every word is split into small pieces, with its meaning and audio.</p>
+        <span class="open">Open Hiba li Ummi<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card c-yellow" href="https://themindmatics.vercel.app" data-cat="education" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🧮</span>
+        <h3>Mindmatics</h3>
+        <span class="kind">Maths channel and free resources</span>
+        <p>Quick maths videos for CAT and other MBA entrance exams, with free formula sheets and starter packs for Quant, Data Interpretation and Logical Reasoning.</p>
+        <span class="open">Open Mindmatics<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
       <a class="card c-night" href="https://nightlinecourier.vercel.app" data-cat="games" target="_blank" rel="noopener">
@@ -422,53 +473,20 @@ footer .pen path{stroke:var(--taxi)}
         <span class="open">Play it<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-green" href="https://blinkle.vercel.app" data-cat="channels" target="_blank" rel="noopener">
-        <span class="badge">New</span>
-        <span class="ico" aria-hidden="true">👀</span>
-        <h3>Blinkle</h3>
-        <span class="kind">Facts site and videos</span>
-        <p>Short, surprising facts about space, oceans, animals, history and food, each with a quick video. Tiny facts, big wow.</p>
-        <span class="open">Open Blinkle<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-
-      <a class="card c-purple" href="https://hibaliummi.vercel.app" data-cat="apps" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🎁</span>
-        <h3>Hiba li Ummi</h3>
-        <span class="kind">Arabic learning app</span>
-        <p>Learn Arabic step by step to understand the Quran and daily prayers. Every word is split into small pieces, with its meaning and audio.</p>
-        <span class="open">Open Hiba li Ummi<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-
-      <a class="card c-pink" href="https://themindmatics.vercel.app" data-cat="channels" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🧮</span>
-        <h3>Mindmatics</h3>
-        <span class="kind">Maths channel and free resources</span>
-        <p>Quick maths videos for CAT and other MBA entrance exams, with free formula sheets and starter packs for Quant, Data Interpretation and Logical Reasoning.</p>
-        <span class="open">Open Mindmatics<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-
-      <a class="card c-red" href="https://mykashana.vercel.app" data-cat="apps" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🌳</span>
-        <h3>Kashana</h3>
-        <span class="kind">Family tree app</span>
-        <p>Tap a name to explore a family's lineage. Relatives can suggest corrections or additions, which are reviewed before they appear.</p>
-        <span class="open">Open Kashana<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-
-      <a class="card c-yellow" href="https://kynmerchandise.vercel.app" data-cat="apps" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🛍️</span>
-        <h3>KYN Merchandise</h3>
-        <span class="kind">Catalogue site</span>
-        <p>The merchandise catalogue for Know Your Neighbour, an initiative of Sabar Institute. Orders come in on WhatsApp.</p>
-        <span class="open">Open the catalogue<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
-      </a>
-
-      <a class="card c-blue" href="https://limitlesstetris.vercel.app" data-cat="games" target="_blank" rel="noopener">
+      <a class="card c-red" href="https://limitlesstetris.vercel.app" data-cat="games" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🧱</span>
         <h3>Limitless Tetris</h3>
         <span class="kind">Game</span>
         <p>A free Tetris game with no ads that plays in the browser, on phone or desktop, even offline.</p>
         <span class="open">Play it<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card c-green" href="https://mykashana.vercel.app" data-cat="misc" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌳</span>
+        <h3>Kashana</h3>
+        <span class="kind">Family tree website</span>
+        <p>Tap a name to explore a family's lineage. Relatives can suggest corrections or additions, which are reviewed before they appear.</p>
+        <span class="open">Open Kashana<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
     </div>
@@ -560,33 +578,36 @@ footer .pen path{stroke:var(--taxi)}
   <div class="wrap">
     <h2><span class="pen-wrap">Writing and research<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p class="sub">English Honours taught me to read closely and argue clearly. I still write.</p>
-    <div class="boxes fit">
-      <a class="box bar-green boxlink" href="https://docs.google.com/document/d/1CqvDevRx5yStXpZGSUReKlqNhOczBX8WT6kZFEpE0ps/edit?usp=sharing" target="_blank" rel="noopener">
-        <h3>MBA research paper</h3>
-        <p>"Are Quick Commerce Platforms Threatening Local Retailers?" I studied consumer behaviour in the shift from offline retail to quick-commerce, designed the surveys, interviewed store owners and pulled the findings together.</p>
-        <span class="open">Read the paper<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+    <div class="wlist">
+      <a class="wrow" href="https://docs.google.com/document/d/1CqvDevRx5yStXpZGSUReKlqNhOczBX8WT6kZFEpE0ps/edit?usp=sharing" target="_blank" rel="noopener">
+        <span class="wtag"><i style="--dot:var(--green)"></i><span>Research</span></span>
+        <span class="wmain"><h3>MBA research paper</h3><p>"Are Quick Commerce Platforms Threatening Local Retailers?" I studied consumer behaviour in the shift from offline retail to quick-commerce, designed the surveys, interviewed store owners and pulled the findings together.</p></span>
+        <span class="wgo">Read the paper<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
-      <div class="box bar-pink">
-        <h3>15+ Honours papers in English literature</h3>
-        <p>Critical analyses from classical to modern works, including Shakespeare, Brontë, Shelley, Eliot and Beckett.</p>
+      <div class="wrow">
+        <span class="wtag"><i style="--dot:var(--pink)"></i><span>Essays</span></span>
+        <span class="wmain"><h3>15+ Honours papers in English literature</h3><p>Critical analyses from classical to modern works, including Shakespeare, Brontë, Shelley, Eliot and Beckett.</p></span>
+        
       </div>
-      <div class="box bar-blue">
-        <h3>Academic resource archive</h3>
-        <span class="when2">2020 to 2023</span>
-        <p>Built a hyperlinked archive for my English Honours batch during online learning: syllabi, study materials, exam schedules, professor contacts and FAQs. Faculty praised it and 150+ students used it.</p>
+      <div class="wrow">
+        <span class="wtag"><i style="--dot:var(--blue)"></i><span>Archive<small>2020 to 2023</small></span></span>
+        <span class="wmain"><h3>Academic resource archive</h3><p>Built a hyperlinked archive for my English Honours batch during online learning: syllabi, study materials, exam schedules, professor contacts and FAQs. Faculty praised it and 150+ students used it.</p></span>
+        
       </div>
-      <a class="box bar-red boxlink" href="https://www.amazon.com/dp/B0F1CNX38Q" target="_blank" rel="noopener">
-        <h3>Vestiges: Poetry from the Ashes</h3>
-        <p>My self-published poetry collection: twenty poems, each with an endnote, arranged in reverse from 2025 back to 2021. I wrote, edited and designed it, and published it on Amazon KDP myself.</p>
-        <span class="open">See it on Amazon<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
+      <a class="wrow" href="https://www.amazon.com/dp/B0F1CNX38Q" target="_blank" rel="noopener">
+        <span class="wtag"><i style="--dot:var(--red)"></i><span>Poetry book<small>2025</small></span></span>
+        <span class="wmain"><h3>Vestiges: Poetry from the Ashes</h3><p>My self-published poetry collection: twenty poems, each with an endnote, arranged in reverse from 2025 back to 2021. I wrote, edited and designed it, and published it on Amazon KDP myself.</p></span>
+        <span class="wgo">See it on Amazon<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
-      <div class="box bar-green">
-        <h3>School and college magazines</h3>
-        <p>My poems were published in several school and college magazines.</p>
+      <div class="wrow">
+        <span class="wtag"><i style="--dot:var(--green)"></i><span>Poetry</span></span>
+        <span class="wmain"><h3>School and college magazines</h3><p>My poems were published in several school and college magazines.</p></span>
+        
       </div>
-      <div class="box bar-pink">
-        <h3>3rd place at Greenathon</h3>
-        <p>Won third place in poetry at this inter-school event with 13 schools, and was recognised in several other inter-school writing contests.</p>
+      <div class="wrow">
+        <span class="wtag"><i style="--dot:var(--pink)"></i><span>Award</span></span>
+        <span class="wmain"><h3>3rd place at Greenathon</h3><p>Won third place in poetry at this inter-school event with 13 schools, and was recognised in several other inter-school writing contests.</p></span>
+        
       </div>
     </div>
   </div>
@@ -596,24 +617,24 @@ footer .pen path{stroke:var(--taxi)}
   <div class="wrap">
     <h2><span class="pen-wrap">Beyond work<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p class="sub">Volunteering, public speaking and a few things I trained in.</p>
-    <div class="boxes">
-      <div class="box bar-blue">
+    <div class="bgrid">
+      <div class="bitem">
         <h3>Class Representative</h3>
         <p>Represented 150+ students for two years in a row at Bhawanipur Education Society College, carrying messages between students and faculty.</p>
       </div>
-      <div class="box bar-red">
+      <div class="bitem">
         <h3>NGO volunteering</h3>
         <p>Designed event materials and promotional content for several NGO initiatives.</p>
       </div>
-      <div class="box bar-green">
+      <div class="bitem">
         <h3>Abacus mental maths</h3>
         <p>Completed the SIP Abacus programme from Level 1 to Advanced Level 7.</p>
       </div>
-      <div class="box bar-pink">
+      <div class="bitem">
         <h3>Elocution and drama</h3>
         <p>Studied elocution at the Sharmistha Shome LCM Centre (London College of Music, Kolkata) and took part in the Espressivo dramatic performance in 2015.</p>
       </div>
-      <div class="box bar-blue">
+      <div class="bitem">
         <h3>Public speaking</h3>
         <p>Took part in public speaking and impromptu sessions at the Speakers Club of The Sirri Saqti Foundation.</p>
       </div>
@@ -625,7 +646,7 @@ footer .pen path{stroke:var(--taxi)}
   <div class="wrap cols">
     <div class="edu">
       <h2 class="small"><span class="pen-wrap">Education<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
-      <p><strong>MBA in Marketing</strong><br>Symbiosis School for Online and Digital Learning<span class="yrs">Completed May 2026, provisional certificate</span></p>
+      <p><strong>MBA in Marketing</strong><br>Symbiosis School for Online and Digital Learning<span class="yrs">Completed May 2026</span></p>
       <p><strong>BA in English (Hons.)</strong><br>Bhawanipur Education Society College<span class="yrs">Nov 2020 to Dec 2023</span></p>
       <p><strong>Classes I to XII (CISCE)</strong><br>Pratt Memorial School<span class="yrs">Apr 2007 to Mar 2020</span></p>
     </div>
@@ -645,14 +666,14 @@ footer .pen path{stroke:var(--taxi)}
       <li>Writing and editing</li><li>Research and analysis</li><li>Content development</li><li>Proofreading</li>
       <li>E-commerce</li><li>Cost analysis</li><li>Inventory management</li><li>Retail store management</li>
       <li>Graphic design and branding</li><li>Packaging design</li><li>Social media content</li><li>Video editing</li>
-      <li>Building web apps with AI</li><li>Google Workspace</li><li>Microsoft Office</li><li>Canva Pro</li>
+      <li>Building websites and tools with AI</li><li>Google Workspace</li><li>Microsoft Office</li><li>Canva Pro</li>
       <li>Vyapar billing</li><li>Basic WordPress</li><li>Professional document formatting</li>
     </ul>
     <ul class="skills" aria-hidden="true">
       <li>Writing and editing</li><li>Research and analysis</li><li>Content development</li><li>Proofreading</li>
       <li>E-commerce</li><li>Cost analysis</li><li>Inventory management</li><li>Retail store management</li>
       <li>Graphic design and branding</li><li>Packaging design</li><li>Social media content</li><li>Video editing</li>
-      <li>Building web apps with AI</li><li>Google Workspace</li><li>Microsoft Office</li><li>Canva Pro</li>
+      <li>Building websites and tools with AI</li><li>Google Workspace</li><li>Microsoft Office</li><li>Canva Pro</li>
       <li>Vyapar billing</li><li>Basic WordPress</li><li>Professional document formatting</li>
     </ul>
   </div>
@@ -742,31 +763,6 @@ document.querySelectorAll('[data-split]').forEach(function(line, row){
   document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) closeMenu(); });
   onScroll();
 
-  /* ---------- writing blocks pack into the shortest column ---------- */
-  var mason=$('.boxes.fit');
-  var masonItems=mason?$$('.box',mason):[];
-  var lastCols=0;
-  function pack(force){
-    if(!mason) return;
-    var gap=18, w=mason.clientWidth||mason.parentNode.clientWidth;
-    var n=Math.max(1,Math.floor((w+gap)/(290+gap)));
-    if(n===lastCols && !force) return;
-    lastCols=n;
-    mason.classList.add('masonry');
-    mason.style.setProperty('--cols',n);
-    mason.innerHTML='';
-    var cols=[];
-    for(var i=0;i<n;i++){var c=document.createElement('div');c.className='mcol';mason.appendChild(c);cols.push(c)}
-    masonItems.forEach(function(it){
-      var best=cols[0];
-      cols.forEach(function(c){ if(c.offsetHeight<best.offsetHeight) best=c });
-      best.appendChild(it);
-    });
-  }
-  pack(true);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){pack(true)});
-  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(pack,120)});
-
   /* ---------- project filter with reflow ---------- */
   var grid=$('#apps .grid'), chips=$$('.chip'), count=$('#count');
   if(grid && chips.length){
@@ -804,7 +800,7 @@ document.querySelectorAll('[data-split]').forEach(function(line, row){
 
   /* ---------- scroll reveal and pen underline ---------- */
   if(!reduce && 'IntersectionObserver' in window){
-    var items=$$('.card,.box,.job');
+    var items=$$('.card,.wrow,.bitem,.job');
     items.forEach(function(el){el.classList.add('reveal')});
     var io=new IntersectionObserver(function(es){
       var d=0;
