@@ -103,6 +103,7 @@ h2.small{font-size:clamp(1.6rem,3.6vw,2.2rem)}
 
 /* ---------- quieter boxes: writing, beyond work ---------- */
 .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.boxes.fit{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .box{border:3px solid var(--ink);border-radius:14px;padding:18px 20px;background:#fff}
 .box h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
 .box p{margin:0}
@@ -249,31 +250,6 @@ footer a{color:var(--paper)}
     <h2>Things I've built</h2>
     <p class="sub">Eleven live projects, all made with AI tools. Tap one to open it.</p>
     <div class="grid">
-
-      <a class="card c-green" href="https://mykashana.vercel.app" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🌳</span>
-        <h3>Kashana</h3>
-        <span class="kind">Family tree app</span>
-        <p>Tap a name to explore a family's lineage. Relatives can suggest corrections or additions, which are reviewed before they appear.</p>
-        <span class="open">Open Kashana</span>
-      </a>
-
-      <a class="card c-blue" href="https://bodyatlas3d.vercel.app" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🫀</span>
-        <h3>Body Atlas 3D</h3>
-        <span class="kind">Interactive anatomy</span>
-        <p>Rotate and zoom a 3D human body, tap parts to explore, switch between X-ray, skeleton and skin views, or take a quiz.</p>
-        <span class="open">Open Body Atlas</span>
-      </a>
-
-      <a class="card c-yellow" href="https://kynmerchandise.vercel.app" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🛍️</span>
-        <h3>KYN Merchandise</h3>
-        <span class="kind">Catalogue site</span>
-        <p>The merchandise catalogue for Know Your Neighbour, an initiative of Sabar Institute. Orders come in on WhatsApp.</p>
-        <span class="open">Open the catalogue</span>
-      </a>
-
       <a class="card c-pink" href="https://fivian.in" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🍫</span>
         <h3>Fivian</h3>
@@ -290,12 +266,20 @@ footer a{color:var(--paper)}
         <span class="open">Open Flavoura</span>
       </a>
 
-      <a class="card c-purple" href="https://limitlesstetris.vercel.app" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">🧱</span>
-        <h3>Limitless Tetris</h3>
-        <span class="kind">Game</span>
-        <p>A free Tetris game with no ads that plays in the browser, on phone or desktop, even offline.</p>
-        <span class="open">Play it</span>
+      <a class="card c-yellow" href="https://citypros.in" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📍</span>
+        <h3>CityPros</h3>
+        <span class="kind">Local directory</span>
+        <p>Find local professionals in Kolkata and call or WhatsApp them directly. Professionals can get their own listing page and link.</p>
+        <span class="open">Open CityPros</span>
+      </a>
+
+      <a class="card c-blue" href="https://bodyatlas3d.vercel.app" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🫀</span>
+        <h3>Body Atlas 3D</h3>
+        <span class="kind">Interactive anatomy</span>
+        <p>Rotate and zoom a 3D human body, tap parts to explore, switch between X-ray, skeleton and skin views, or take a quiz.</p>
+        <span class="open">Open Body Atlas</span>
       </a>
 
       <a class="card c-night" href="https://nightlinecourier.vercel.app" target="_blank" rel="noopener">
@@ -306,7 +290,15 @@ footer a{color:var(--paper)}
         <span class="open">Play it</span>
       </a>
 
-      <a class="card c-green" href="https://hibaliummi.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-green" href="https://blinkle.vercel.app" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">👀</span>
+        <h3>Blinkle</h3>
+        <span class="kind">Facts site and videos</span>
+        <p>Short, surprising facts about space, oceans, animals, history and food, each with a quick video. Tiny facts, big wow.</p>
+        <span class="open">Open Blinkle</span>
+      </a>
+
+      <a class="card c-purple" href="https://hibaliummi.vercel.app" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🎁</span>
         <h3>Hiba li Ummi</h3>
         <span class="kind">Arabic learning app</span>
@@ -314,15 +306,7 @@ footer a{color:var(--paper)}
         <span class="open">Open Hiba li Ummi</span>
       </a>
 
-      <a class="card c-red" href="https://citypros.in" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">📍</span>
-        <h3>CityPros</h3>
-        <span class="kind">Local directory</span>
-        <p>Find local professionals in Kolkata and call or WhatsApp them directly. Professionals can get their own listing page and link.</p>
-        <span class="open">Open CityPros</span>
-      </a>
-
-      <a class="card c-yellow" href="https://themindmatics.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-pink" href="https://themindmatics.vercel.app" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🧮</span>
         <h3>Mindmatics</h3>
         <span class="kind">Maths channel and free resources</span>
@@ -330,12 +314,28 @@ footer a{color:var(--paper)}
         <span class="open">Open Mindmatics</span>
       </a>
 
-      <a class="card c-blue" href="https://blinkle.vercel.app" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">👀</span>
-        <h3>Blinkle</h3>
-        <span class="kind">Facts site and videos</span>
-        <p>Short, surprising facts about space, oceans, animals, history and food, each with a quick video. Tiny facts, big wow.</p>
-        <span class="open">Open Blinkle</span>
+      <a class="card c-red" href="https://mykashana.vercel.app" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌳</span>
+        <h3>Kashana</h3>
+        <span class="kind">Family tree app</span>
+        <p>Tap a name to explore a family's lineage. Relatives can suggest corrections or additions, which are reviewed before they appear.</p>
+        <span class="open">Open Kashana</span>
+      </a>
+
+      <a class="card c-yellow" href="https://kynmerchandise.vercel.app" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🛍️</span>
+        <h3>KYN Merchandise</h3>
+        <span class="kind">Catalogue site</span>
+        <p>The merchandise catalogue for Know Your Neighbour, an initiative of Sabar Institute. Orders come in on WhatsApp.</p>
+        <span class="open">Open the catalogue</span>
+      </a>
+
+      <a class="card c-blue" href="https://limitlesstetris.vercel.app" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🧱</span>
+        <h3>Limitless Tetris</h3>
+        <span class="kind">Game</span>
+        <p>A free Tetris game with no ads that plays in the browser, on phone or desktop, even offline.</p>
+        <span class="open">Play it</span>
       </a>
 
     </div>
@@ -427,7 +427,7 @@ footer a{color:var(--paper)}
   <div class="wrap">
     <h2>Writing and research</h2>
     <p class="sub">English Honours taught me to read closely and argue clearly. I still write.</p>
-    <div class="boxes">
+    <div class="boxes fit">
       <a class="box bar-green boxlink" href="https://docs.google.com/document/d/1CqvDevRx5yStXpZGSUReKlqNhOczBX8WT6kZFEpE0ps/edit?usp=sharing" target="_blank" rel="noopener">
         <h3>MBA research paper</h3>
         <p>"Are Quick Commerce Platforms Threatening Local Retailers?" I studied consumer behaviour in the shift from offline retail to quick-commerce, designed the surveys, interviewed store owners and pulled the findings together.</p>
