@@ -10,6 +10,27 @@
 <meta property="og:description" content="Writer, co-founder and builder of apps. Kolkata.">
 <meta property="og:url" content="https://madeehaanwar.vercel.app/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#CFE4F6">
+<meta name="author" content="Madeeha Anwar">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Madeeha Anwar">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://madeehaanwar.vercel.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Madeeha Anwar, writer, co-founder and builder of apps, Kolkata">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Madeeha Anwar">
+<meta name="twitter:description" content="Writer, co-founder and builder of apps. Kolkata.">
+<meta name="twitter:image" content="https://madeehaanwar.vercel.app/og-image.png">
+<meta name="twitter:image:alt" content="Madeeha Anwar, writer, co-founder and builder of apps, Kolkata">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
@@ -36,8 +57,9 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--blue);outline-offse
 /* ---------- hero ---------- */
 .hero{background:var(--powder);border-bottom:4px solid var(--ink);padding:56px 0 64px;position:relative;overflow:hidden}
 .hero .blob{position:absolute;border-radius:50%;border:4px solid var(--ink)}
-.blob.b1{width:210px;height:210px;background:var(--pink);right:-60px;bottom:-70px}
-.blob.b2{width:90px;height:90px;background:var(--green);left:64%;bottom:34px}
+.blob.b1{width:204px;height:204px;background:var(--pink);right:max(22px,calc(50% - 498px));bottom:26px;overflow:hidden;box-shadow:7px 7px 0 var(--ink)}
+.blob.b1 img{display:block;width:100%;height:100%;object-fit:cover}
+.blob.b2{width:90px;height:90px;background:var(--green);left:52%;bottom:34px}
 .where{font-weight:700;margin:0 0 14px;font-size:1.05rem}
 .name{font-size:clamp(2.5rem,8.8vw,6.4rem);font-weight:800;line-height:1.05;margin:0 0 22px}
 .name .line{display:inline}
@@ -134,13 +156,70 @@ footer a{color:var(--paper)}
   body{font-size:17px}
   .job{grid-template-columns:1fr;gap:4px}
   .blob.b2{display:none}
+  .blob.b1{width:118px;height:118px;right:18px;bottom:24px;box-shadow:5px 5px 0 var(--ink)}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://madeehaanwar.vercel.app/#website",
+      "url": "https://madeehaanwar.vercel.app/",
+      "name": "Madeeha Anwar",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://madeehaanwar.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://madeehaanwar.vercel.app/#person",
+      "name": "Madeeha Anwar",
+      "url": "https://madeehaanwar.vercel.app/",
+      "image": "https://madeehaanwar.vercel.app/icon-512.png",
+      "jobTitle": "Writer and co-founder",
+      "description": "Writer from Kolkata with an English Honours degree and an MBA in Marketing. Co-founder of Fivian and Flavoura, and builder of web apps with AI tools.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kolkata",
+        "addressCountry": "IN"
+      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Fivian",
+          "url": "https://fivian.in"
+        },
+        {
+          "@type": "Organization",
+          "name": "Flavoura",
+          "url": "https://myflavoura.in"
+        }
+      ],
+      "sameAs": [
+        "https://linkedin.com/in/themadeehaanwar"
+      ]
+    },
+    {
+      "@type": "Book",
+      "name": "Vestiges",
+      "author": {
+        "@id": "https://madeehaanwar.vercel.app/#person"
+      },
+      "url": "https://www.amazon.com/dp/B0F1CNX38Q",
+      "genre": "Poetry",
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <header class="hero">
-  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b1"><img src="madeeha.webp" width="480" height="480" alt="Madeeha Anwar" fetchpriority="high" decoding="async"></div>
   <div class="blob b2" aria-hidden="true"></div>
   <div class="wrap">
     <p class="where">Kolkata, India</p>
@@ -168,7 +247,7 @@ footer a{color:var(--paper)}
 <section id="apps">
   <div class="wrap">
     <h2>Things I've built</h2>
-    <p class="sub">Eight live projects, all made with AI tools. Tap one to open it.</p>
+    <p class="sub">Eleven live projects, all made with AI tools. Tap one to open it.</p>
     <div class="grid">
 
       <a class="card c-green" href="https://mykashana.vercel.app" target="_blank" rel="noopener">
@@ -235,15 +314,13 @@ footer a{color:var(--paper)}
         <span class="open">Open Hiba li Ummi</span>
       </a>
 
-    </div>
-  </div>
-</section>
-
-<section id="channels">
-  <div class="wrap">
-    <h2>Channels I run</h2>
-    <p class="sub">Short videos and free resources. Tap one to take a look.</p>
-    <div class="grid">
+      <a class="card c-red" href="https://citypros.in" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📍</span>
+        <h3>CityPros</h3>
+        <span class="kind">Local directory</span>
+        <p>Find local professionals in Kolkata and call or WhatsApp them directly. Professionals can get their own listing page and link.</p>
+        <span class="open">Open CityPros</span>
+      </a>
 
       <a class="card c-yellow" href="https://themindmatics.vercel.app" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🧮</span>
@@ -253,18 +330,17 @@ footer a{color:var(--paper)}
         <span class="open">Open Mindmatics</span>
       </a>
 
-      <a class="card c-blue" href="https://www.instagram.com/blinklefacts/" target="_blank" rel="noopener">
+      <a class="card c-blue" href="https://blinkle.vercel.app" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">👀</span>
-        <h3>Blinkle Facts</h3>
-        <span class="kind">Facts channel</span>
-        <p>Tiny facts, big wow. Space, oceans, nature and where funny phrases come from, explained in under a minute with cute cartoons.</p>
-        <span class="open">Follow @blinklefacts</span>
+        <h3>Blinkle</h3>
+        <span class="kind">Facts site and videos</span>
+        <p>Short, surprising facts about space, oceans, animals, history and food, each with a quick video. Tiny facts, big wow.</p>
+        <span class="open">Open Blinkle</span>
       </a>
 
     </div>
   </div>
 </section>
-
 <section id="experience">
   <div class="wrap">
     <h2>Where I've worked</h2>

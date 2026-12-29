@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://madeehaanwar.vercel.app/sitemap.xml
