@@ -157,7 +157,113 @@ footer a{color:var(--paper)}
   body{font-size:17px}
   .job{grid-template-columns:1fr;gap:4px}
   .blob.b2{display:none}
-  .blob.b1{width:118px;height:118px;right:18px;bottom:24px;box-shadow:5px 5px 0 var(--ink)}
+  .blob.b1{width:104px;height:104px;right:16px;bottom:24px;box-shadow:5px 5px 0 var(--ink)}
+}
+
+/* ================= UI effects ================= */
+html{scroll-padding-top:64px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--powder);padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{top:10px}
+
+/* --- sticky nav, shrinks on scroll --- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,251,254,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:68px;transition:min-height .25s ease}
+.nav.small .nav-in{min-height:52px}
+.brand{font:800 1.5rem 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;padding:8px 0;transition:font-size .25s ease}
+.nav.small .brand{font-size:1.2rem}
+.burger{display:none;width:48px;height:48px;margin-right:-8px;border:0;background:none;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:3px;border-radius:3px;background:var(--ink);transition:transform .3s ease,opacity .2s ease,top .3s ease}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:30px}
+.nav.open .burger span:nth-child(1){top:23px;transform:rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.links{list-style:none;margin:0;padding:0}
+.links a{display:block;font-weight:700;text-decoration:none}
+@media (min-width:721px){
+  .menu{position:relative}
+  .links{display:flex;gap:6px}
+  .links a{padding:14px 14px}
+  .sweep{position:absolute;left:0;bottom:7px;height:4px;width:0;border-radius:4px;background:var(--pink);opacity:0;transition:left .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1),opacity .2s}
+}
+@media (max-width:720px){
+  .burger{display:block}
+  .menu{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:3px solid var(--ink);display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s linear .3s}
+  .nav.open .menu{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease}
+  .links{overflow:hidden;min-height:0}
+  .links a{padding:17px 22px;font-size:1.1rem;border-top:2px solid rgba(43,27,23,.12)}
+  .links a.active{background:var(--powder)}
+  .sweep{display:none}
+}
+
+/* --- filter chips --- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip{font:700 1rem Karla,system-ui,sans-serif;min-height:44px;padding:8px 20px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.chip[aria-pressed="true"]{background:var(--taxi);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+
+/* --- cards: spotlight border, badge --- */
+.card{position:relative}
+@media (hover:hover) and (pointer:fine){
+  .card::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid transparent;pointer-events:none;opacity:0;transition:opacity .25s;
+    background:radial-gradient(170px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.98),rgba(255,255,255,0) 70%) border-box;
+    -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .card:hover::after{opacity:1}
+}
+.badge{position:absolute;top:-14px;right:16px;z-index:2;background:var(--taxi);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:1px 13px 2px;font:800 .85rem 'Bricolage Grotesque',system-ui,sans-serif;transform:rotate(6deg);box-shadow:2px 2px 0 var(--ink)}
+@keyframes badgepop{0%{transform:rotate(6deg) scale(0)}65%{transform:rotate(6deg) scale(1.25)}100%{transform:rotate(6deg) scale(1)}}
+
+/* --- arrow relay --- */
+.arr{--x:130%;--y:0;display:inline-grid;width:1em;height:1em;overflow:hidden;vertical-align:-.14em;margin-left:.4em}
+.arr.down{--x:0;--y:130%}
+.arr svg{grid-area:1/1;width:1em;height:1em;transition:transform .38s cubic-bezier(.6,0,.2,1)}
+.arr svg+svg{transform:translate(calc(var(--x) * -1),calc(var(--y) * -1))}
+a:hover .arr svg:first-child,a:focus-visible .arr svg:first-child{transform:translate(var(--x),var(--y))}
+a:hover .arr svg+svg,a:focus-visible .arr svg+svg{transform:none}
+.btn{display:inline-flex;align-items:center}
+
+/* --- pen underline --- */
+.pen-wrap{position:relative;display:inline-block;padding-bottom:10px}
+.pen{position:absolute;left:0;bottom:-1px;width:100%;height:12px;overflow:visible;pointer-events:none}
+.pen path{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round}
+footer .pen path{stroke:var(--taxi)}
+.pen-h .pen path{stroke-dasharray:1;stroke-dashoffset:1}
+.pen-h.in .pen path{stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.5,0,.2,1) .25s}
+
+/* --- writing blocks pack together --- */
+.boxes.fit.masonry{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:18px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* --- scroll reveal --- */
+.reveal{transition:opacity .6s ease var(--d,0ms),translate .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.card.reveal{transition:transform .18s,box-shadow .18s,opacity .6s ease var(--d,0ms),translate .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.reveal:not(.in){opacity:0;translate:0 26px}
+.card.reveal:not(.in) .badge{transform:rotate(6deg) scale(0)}
+.card.reveal.in .badge{animation:badgepop .6s cubic-bezier(.2,1.2,.4,1) .45s backwards}
+
+/* --- copy email --- */
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:10px 0 22px}
+.copyrow .mail{margin:0}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border:3px solid var(--powder);border-radius:999px;background:transparent;color:var(--powder);font:700 1rem Karla,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.copy:hover{background:var(--powder);color:var(--ink)}
+.copy:focus-visible{outline:4px solid var(--taxi);outline-offset:3px}
+.copy .tick{width:0;height:1.1em;overflow:visible;transition:width .25s}
+.copy .tick path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.copy.done{background:var(--taxi);border-color:var(--taxi);color:var(--ink)}
+.copy.done .tick{width:1.1em}
+.copy.done .tick path{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease .12s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,194,14,.75)}100%{box-shadow:0 0 0 20px rgba(255,194,14,0)}}
+@media (prefers-reduced-motion:no-preference){.copy.done{animation:pulse .7s ease-out}}
+
+/* --- cursor ring (desktop only) --- */
+.ring{position:fixed;left:0;top:0;width:30px;height:30px;border:2.5px solid #fff;mix-blend-mode:difference;border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s,width .28s cubic-bezier(.3,1.3,.5,1),height .28s cubic-bezier(.3,1.3,.5,1),border-width .28s}
+.ring.on{opacity:.9}
+.ring.big{width:62px;height:62px;border-width:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .nav-in,.brand,.menu,.burger span,.sweep,.arr svg,.chip{transition:none!important}
 }
 </style>
 <script type="application/ld+json">
@@ -219,6 +325,23 @@ footer a{color:var(--paper)}
 </head>
 <body>
 
+<a class="skip" href="#about">Skip to content</a>
+<nav class="nav" id="top" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Madeeha Anwar, back to top">Madeeha</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="menu" id="menu">
+      <ul class="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#apps">Projects</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="sweep" aria-hidden="true"></span>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="blob b1"><img src="madeeha.webp" width="480" height="480" alt="Madeeha Anwar" fetchpriority="high" decoding="async"></div>
   <div class="blob b2" aria-hidden="true"></div>
@@ -230,7 +353,7 @@ footer a{color:var(--paper)}
     </h1>
     <p class="lead">I run two food brands, keep costing and orders in order, and build apps with AI.</p>
     <div class="btns">
-      <a class="btn dark" href="#apps">See what I've built</a>
+      <a class="btn dark" href="#apps">See what I've built<span class="arr down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v15M6 13l6 6 6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></a>
     </div>
   </div>
 </header>
@@ -239,7 +362,7 @@ footer a{color:var(--paper)}
 
 <section id="about" class="about">
   <div class="wrap">
-    <h2>About me</h2>
+    <h2><span class="pen-wrap">About me<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p>I'm a writer. I've written poetry since I was a teenager, and in 2025 I self-published a collection, Vestiges. I studied English literature and then an MBA in Marketing, and the two shaped how I work: I read closely, I care about getting things right, and I like turning an idea into something people can actually use.</p>
     <p>With my mother, I run two food brands in Kolkata, Fivian and Flavoura. I handle the costing, the design and the orders. I've also managed a store, designed for clients, taught abacus, and built a handful of apps with AI tools. This page brings all of it together.</p>
   </div>
@@ -247,95 +370,105 @@ footer a{color:var(--paper)}
 
 <section id="apps">
   <div class="wrap">
-    <h2>Things I've built</h2>
+    <h2><span class="pen-wrap">Things I've built<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p class="sub">Eleven live projects, all made with AI tools. Tap one to open it.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="brands" aria-pressed="false">Brands</button>
+      <button class="chip" type="button" data-f="apps" aria-pressed="false">Apps</button>
+      <button class="chip" type="button" data-f="games" aria-pressed="false">Games</button>
+      <button class="chip" type="button" data-f="channels" aria-pressed="false">Channels</button>
+    </div>
+    <p class="sr" id="count" role="status" aria-live="polite"></p>
     <div class="grid">
-      <a class="card c-pink" href="https://fivian.in" target="_blank" rel="noopener">
+      <a class="card c-pink" href="https://fivian.in" data-cat="brands" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🍫</span>
         <h3>Fivian</h3>
         <span class="kind">Brand and ordering site</span>
         <p>Handcrafted chocolates and desserts from our Kolkata home kitchen, with a cart that sends your order to WhatsApp.</p>
-        <span class="open">Open Fivian</span>
+        <span class="open">Open Fivian<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-red" href="https://myflavoura.in" target="_blank" rel="noopener">
+      <a class="card c-red" href="https://myflavoura.in" data-cat="brands" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🌶️</span>
         <h3>Flavoura</h3>
         <span class="kind">Brand and ordering site</span>
         <p>Instant gravy and marinade premixes for restaurant-style meals in about 15 minutes, shipped across India.</p>
-        <span class="open">Open Flavoura</span>
+        <span class="open">Open Flavoura<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-yellow" href="https://citypros.in" target="_blank" rel="noopener">
+      <a class="card c-yellow" href="https://citypros.in" data-cat="apps" target="_blank" rel="noopener">
+        <span class="badge">New</span>
         <span class="ico" aria-hidden="true">📍</span>
         <h3>CityPros</h3>
         <span class="kind">Local directory</span>
         <p>Find local professionals in Kolkata and call or WhatsApp them directly. Professionals can get their own listing page and link.</p>
-        <span class="open">Open CityPros</span>
+        <span class="open">Open CityPros<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-blue" href="https://bodyatlas3d.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-blue" href="https://bodyatlas3d.vercel.app" data-cat="apps" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🫀</span>
         <h3>Body Atlas 3D</h3>
         <span class="kind">Interactive anatomy</span>
         <p>Rotate and zoom a 3D human body, tap parts to explore, switch between X-ray, skeleton and skin views, or take a quiz.</p>
-        <span class="open">Open Body Atlas</span>
+        <span class="open">Open Body Atlas<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-night" href="https://nightlinecourier.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-night" href="https://nightlinecourier.vercel.app" data-cat="games" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🛗</span>
         <h3>Nightline Courier</h3>
         <span class="kind">3D horror game</span>
         <p>A first-person horror game in your browser. Work a night shift as a courier and find nine parcels and one torn page before the timer runs out.</p>
-        <span class="open">Play it</span>
+        <span class="open">Play it<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-green" href="https://blinkle.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-green" href="https://blinkle.vercel.app" data-cat="channels" target="_blank" rel="noopener">
+        <span class="badge">New</span>
         <span class="ico" aria-hidden="true">👀</span>
         <h3>Blinkle</h3>
         <span class="kind">Facts site and videos</span>
         <p>Short, surprising facts about space, oceans, animals, history and food, each with a quick video. Tiny facts, big wow.</p>
-        <span class="open">Open Blinkle</span>
+        <span class="open">Open Blinkle<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-purple" href="https://hibaliummi.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-purple" href="https://hibaliummi.vercel.app" data-cat="apps" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🎁</span>
         <h3>Hiba li Ummi</h3>
         <span class="kind">Arabic learning app</span>
         <p>Learn Arabic step by step to understand the Quran and daily prayers. Every word is split into small pieces, with its meaning and audio.</p>
-        <span class="open">Open Hiba li Ummi</span>
+        <span class="open">Open Hiba li Ummi<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-pink" href="https://themindmatics.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-pink" href="https://themindmatics.vercel.app" data-cat="channels" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🧮</span>
         <h3>Mindmatics</h3>
         <span class="kind">Maths channel and free resources</span>
         <p>Quick maths videos for CAT and other MBA entrance exams, with free formula sheets and starter packs for Quant, Data Interpretation and Logical Reasoning.</p>
-        <span class="open">Open Mindmatics</span>
+        <span class="open">Open Mindmatics<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-red" href="https://mykashana.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-red" href="https://mykashana.vercel.app" data-cat="apps" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🌳</span>
         <h3>Kashana</h3>
         <span class="kind">Family tree app</span>
         <p>Tap a name to explore a family's lineage. Relatives can suggest corrections or additions, which are reviewed before they appear.</p>
-        <span class="open">Open Kashana</span>
+        <span class="open">Open Kashana<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-yellow" href="https://kynmerchandise.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-yellow" href="https://kynmerchandise.vercel.app" data-cat="apps" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🛍️</span>
         <h3>KYN Merchandise</h3>
         <span class="kind">Catalogue site</span>
         <p>The merchandise catalogue for Know Your Neighbour, an initiative of Sabar Institute. Orders come in on WhatsApp.</p>
-        <span class="open">Open the catalogue</span>
+        <span class="open">Open the catalogue<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
-      <a class="card c-blue" href="https://limitlesstetris.vercel.app" target="_blank" rel="noopener">
+      <a class="card c-blue" href="https://limitlesstetris.vercel.app" data-cat="games" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🧱</span>
         <h3>Limitless Tetris</h3>
         <span class="kind">Game</span>
         <p>A free Tetris game with no ads that plays in the browser, on phone or desktop, even offline.</p>
-        <span class="open">Play it</span>
+        <span class="open">Play it<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
 
     </div>
@@ -343,7 +476,7 @@ footer a{color:var(--paper)}
 </section>
 <section id="experience">
   <div class="wrap">
-    <h2>Where I've worked</h2>
+    <h2><span class="pen-wrap">Where I've worked<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p class="sub">Operations, costing, stock and order flow, plus design, writing and teaching.</p>
 
     <article class="job">
@@ -425,13 +558,13 @@ footer a{color:var(--paper)}
 
 <section id="writing">
   <div class="wrap">
-    <h2>Writing and research</h2>
+    <h2><span class="pen-wrap">Writing and research<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p class="sub">English Honours taught me to read closely and argue clearly. I still write.</p>
     <div class="boxes fit">
       <a class="box bar-green boxlink" href="https://docs.google.com/document/d/1CqvDevRx5yStXpZGSUReKlqNhOczBX8WT6kZFEpE0ps/edit?usp=sharing" target="_blank" rel="noopener">
         <h3>MBA research paper</h3>
         <p>"Are Quick Commerce Platforms Threatening Local Retailers?" I studied consumer behaviour in the shift from offline retail to quick-commerce, designed the surveys, interviewed store owners and pulled the findings together.</p>
-        <span class="open">Read the paper</span>
+        <span class="open">Read the paper<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
       <div class="box bar-pink">
         <h3>15+ Honours papers in English literature</h3>
@@ -445,7 +578,7 @@ footer a{color:var(--paper)}
       <a class="box bar-red boxlink" href="https://www.amazon.com/dp/B0F1CNX38Q" target="_blank" rel="noopener">
         <h3>Vestiges: Poetry from the Ashes</h3>
         <p>My self-published poetry collection: twenty poems, each with an endnote, arranged in reverse from 2025 back to 2021. I wrote, edited and designed it, and published it on Amazon KDP myself.</p>
-        <span class="open">See it on Amazon</span>
+        <span class="open">See it on Amazon<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
       </a>
       <div class="box bar-green">
         <h3>School and college magazines</h3>
@@ -461,7 +594,7 @@ footer a{color:var(--paper)}
 
 <section id="beyond">
   <div class="wrap">
-    <h2>Beyond work</h2>
+    <h2><span class="pen-wrap">Beyond work<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
     <p class="sub">Volunteering, public speaking and a few things I trained in.</p>
     <div class="boxes">
       <div class="box bar-blue">
@@ -491,13 +624,13 @@ footer a{color:var(--paper)}
 <section id="education">
   <div class="wrap cols">
     <div class="edu">
-      <h2 class="small">Education</h2>
+      <h2 class="small"><span class="pen-wrap">Education<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
       <p><strong>MBA in Marketing</strong><br>Symbiosis School for Online and Digital Learning<span class="yrs">Completed May 2026, provisional certificate</span></p>
       <p><strong>BA in English (Hons.)</strong><br>Bhawanipur Education Society College<span class="yrs">Nov 2020 to Dec 2023</span></p>
       <p><strong>Classes I to XII (CISCE)</strong><br>Pratt Memorial School<span class="yrs">Apr 2007 to Mar 2020</span></p>
     </div>
     <div class="edu">
-      <h2 class="small">Languages</h2>
+      <h2 class="small"><span class="pen-wrap">Languages<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
       <p><strong>English</strong>, fluent<br><strong>Hindi</strong>, fluent<br><strong>Bengali</strong>, conversational</p>
     </div>
   </div>
@@ -506,7 +639,7 @@ footer a{color:var(--paper)}
 </main>
 
 <div class="strip" role="region" aria-label="Skills">
-  <div class="wrap"><h2 class="small">What I can do</h2></div>
+  <div class="wrap"><h2 class="small"><span class="pen-wrap">What I can do<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2></div>
   <div class="rail">
     <ul class="skills">
       <li>Writing and editing</li><li>Research and analysis</li><li>Content development</li><li>Proofreading</li>
@@ -525,10 +658,14 @@ footer a{color:var(--paper)}
   </div>
 </div>
 
-<footer>
+<footer id="contact">
   <div class="wrap">
-    <h2>Say hello</h2>
-    <a class="mail" href="mailto:themadeehaanwar@gmail.com">themadeehaanwar@gmail.com</a>
+    <h2><span class="pen-wrap">Say hello<svg class="pen" aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" focusable="false"><path d="M2 8 C 30 2, 60 11, 100 6 S 170 4, 198 7" pathLength="1"/></svg></span></h2>
+    <div class="copyrow">
+      <a class="mail" href="mailto:themadeehaanwar@gmail.com">themadeehaanwar@gmail.com</a>
+      <button class="copy" type="button" data-copy="themadeehaanwar@gmail.com"><span class="copy-label">Copy email</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5" pathLength="1"/></svg></button>
+      <span class="sr" id="copymsg" role="status" aria-live="polite"></span>
+    </div>
     <p>Phone and WhatsApp: <a href="https://wa.me/917595868655">+91 75958 68655</a></p>
     <p>LinkedIn: <a href="https://linkedin.com/in/themadeehaanwar" target="_blank" rel="noopener">linkedin.com/in/themadeehaanwar</a></p>
     <p>Resume: <a href="Madeeha_Anwar_Resume.pdf" download>download as PDF</a></p>
@@ -549,6 +686,200 @@ document.querySelectorAll('[data-split]').forEach(function(line, row){
     line.appendChild(s);
   }
 });
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+  /* ---------- nav: shrink, burger, scroll spy, underline sweep ---------- */
+  var nav=$('.nav'), burger=$('.burger'), menu=$('.menu'), sweep=$('.sweep');
+  var links=$$('.links a'), targets=links.map(function(a){return $(a.getAttribute('href'))});
+  function place(a){
+    if(!sweep) return;
+    if(!a){sweep.style.opacity=0;return}
+    var m=menu.getBoundingClientRect(), r=a.getBoundingClientRect();
+    sweep.style.left=(r.left-m.left+14)+'px';
+    sweep.style.width=(r.width-28)+'px';
+    sweep.style.opacity=1;
+  }
+  function spy(){
+    var active=-1, line=window.innerHeight*0.4;
+    targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<=line) active=i });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) active=links.length-1;
+    links.forEach(function(a,i){
+      a.classList.toggle('active',i===active);
+      if(i===active) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+    if(!nav.dataset.hover) place(active>-1?links[active]:null);
+  }
+  var tick=false;
+  function onScroll(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){
+      nav.classList.toggle('small',window.scrollY>24);
+      spy(); tick=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){ if(window.innerWidth>720) closeMenu(); spy(); });
+  links.forEach(function(a){
+    a.addEventListener('mouseenter',function(){nav.dataset.hover='1';place(a)});
+    a.addEventListener('focus',function(){nav.dataset.hover='1';place(a)});
+    a.addEventListener('click',closeMenu);
+  });
+  function leave(){ delete nav.dataset.hover; spy(); }
+  menu.addEventListener('mouseleave',leave);
+  menu.addEventListener('focusout',function(e){ if(!menu.contains(e.relatedTarget)) leave(); });
+  function closeMenu(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
+  document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) closeMenu(); });
+  onScroll();
+
+  /* ---------- writing blocks pack into the shortest column ---------- */
+  var mason=$('.boxes.fit');
+  var masonItems=mason?$$('.box',mason):[];
+  var lastCols=0;
+  function pack(force){
+    if(!mason) return;
+    var gap=18, w=mason.clientWidth||mason.parentNode.clientWidth;
+    var n=Math.max(1,Math.floor((w+gap)/(290+gap)));
+    if(n===lastCols && !force) return;
+    lastCols=n;
+    mason.classList.add('masonry');
+    mason.style.setProperty('--cols',n);
+    mason.innerHTML='';
+    var cols=[];
+    for(var i=0;i<n;i++){var c=document.createElement('div');c.className='mcol';mason.appendChild(c);cols.push(c)}
+    masonItems.forEach(function(it){
+      var best=cols[0];
+      cols.forEach(function(c){ if(c.offsetHeight<best.offsetHeight) best=c });
+      best.appendChild(it);
+    });
+  }
+  pack(true);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){pack(true)});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(pack,120)});
+
+  /* ---------- project filter with reflow ---------- */
+  var grid=$('#apps .grid'), chips=$$('.chip'), count=$('#count');
+  if(grid && chips.length){
+    var cards=$$('.card',grid);
+    chips.forEach(function(ch){ ch.addEventListener('click',function(){ apply(ch.getAttribute('data-f'),ch) }) });
+    var apply=function(f,btn){
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===btn?'true':'false')});
+      var show=cards.filter(function(c){return f==='all'||c.getAttribute('data-cat')===f});
+      var hide=cards.filter(function(c){return show.indexOf(c)<0});
+      count.textContent='Showing '+show.length+' of '+cards.length+' projects';
+      if(reduce || !grid.animate){
+        hide.forEach(function(c){c.hidden=true}); show.forEach(function(c){c.hidden=false}); return;
+      }
+      var first=new Map();
+      show.forEach(function(c){ if(!c.hidden) first.set(c,c.getBoundingClientRect()) });
+      var leaving=hide.filter(function(c){return !c.hidden});
+      var outs=leaving.map(function(c){
+        return c.animate([{opacity:1,scale:1},{opacity:0,scale:.94}],{duration:160,easing:'ease-in',fill:'forwards'}).finished;
+      });
+      Promise.all(outs).then(function(){
+        leaving.forEach(function(c){c.hidden=true;c.getAnimations().forEach(function(a){a.cancel()})});
+        show.forEach(function(c){ if(c.hidden){ c.hidden=false; c.classList.add('in') } });
+        show.forEach(function(c){
+          var f0=first.get(c), l=c.getBoundingClientRect();
+          if(f0){
+            var dx=f0.left-l.left, dy=f0.top-l.top;
+            if(dx||dy) c.animate([{translate:dx+'px '+dy+'px'},{translate:'0 0'}],{duration:440,easing:'cubic-bezier(.2,.9,.25,1)'});
+          } else {
+            c.animate([{opacity:0,scale:.94},{opacity:1,scale:1}],{duration:340,easing:'ease-out'});
+          }
+        });
+      });
+    };
+  }
+
+  /* ---------- scroll reveal and pen underline ---------- */
+  if(!reduce && 'IntersectionObserver' in window){
+    var items=$$('.card,.box,.job');
+    items.forEach(function(el){el.classList.add('reveal')});
+    var io=new IntersectionObserver(function(es){
+      var d=0;
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.style.setProperty('--d',(d++*80)+'ms');
+          e.target.classList.add('in'); io.unobserve(e.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el)});
+    var heads=$$('h2');
+    heads.forEach(function(h){h.classList.add('pen-h')});
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)} });
+    },{threshold:.8});
+    heads.forEach(function(h){io2.observe(h)});
+  }
+
+  /* ---------- spotlight border follows the pointer ---------- */
+  if(fine){
+    $$('.card').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    });
+  }
+
+  /* ---------- copy email with a confirming pulse ---------- */
+  var cb=$('.copy');
+  if(cb){
+    var label=$('.copy-label',cb), msg=$('#copymsg'), timer;
+    var done=function(){
+      cb.classList.remove('done'); void cb.offsetWidth; cb.classList.add('done');
+      label.textContent='Copied'; msg.textContent='Email copied';
+      clearTimeout(timer);
+      timer=setTimeout(function(){cb.classList.remove('done');label.textContent='Copy email';msg.textContent=''},2000);
+    };
+    var fallback=function(){
+      var ta=document.createElement('textarea');
+      ta.value=cb.getAttribute('data-copy'); ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta); ta.select();
+      try{ if(document.execCommand('copy')) done(); }catch(err){}
+      document.body.removeChild(ta);
+    };
+    cb.addEventListener('click',function(){
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(cb.getAttribute('data-copy')).then(done,fallback);
+      } else fallback();
+    });
+  }
+
+  /* ---------- cursor ring (desktop mouse only) ---------- */
+  if(fine && !reduce){
+    var ring=document.createElement('div');
+    ring.className='ring'; ring.setAttribute('aria-hidden','true');
+    document.body.appendChild(ring);
+    var x=0,y=0,tx=0,ty=0,on=false;
+    window.addEventListener('pointermove',function(e){
+      if(e.pointerType && e.pointerType!=='mouse') return;
+      tx=e.clientX; ty=e.clientY;
+      if(!on){on=true;x=tx;y=ty;ring.classList.add('on')}
+      ring.classList.toggle('big',!!(e.target.closest && e.target.closest('a,button,.card,.chip')));
+    },{passive:true});
+    document.documentElement.addEventListener('mouseleave',function(){on=false;ring.classList.remove('on')});
+    (function loop(){
+      x+=(tx-x)*.2; y+=(ty-y)*.2;
+      ring.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
 </script>
 </body>
 </html>
